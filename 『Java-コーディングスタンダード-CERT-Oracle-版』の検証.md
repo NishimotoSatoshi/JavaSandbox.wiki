@@ -11,7 +11,7 @@ https://www.jpcert.or.jp/java-rules/lck00-j.html
 
 ```java
 public class SomeObject {
-changeValue()
+
   // オブジェクトのモニタをロックする
   public synchronized void changeValue() { 
     // ...
