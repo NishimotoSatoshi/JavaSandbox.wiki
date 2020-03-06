@@ -32,8 +32,17 @@ synchronized (someObject) {
 「SomeObjectにおいて、任意のインスタンスをロックするだけで、全てのインスタンスのchangeValue()をロックできる」
 という意味であるなら、私の認識と異なるので、検証してみた。
 
-検証コード：
+### 検証コード
 https://github.com/NishimotoSatoshi/JavaSandbox/blob/master/src/jp/co/opst/s029817/sandbox/for_synchronized/Main.java
 
-検証結果：
+### 検証結果
 同一インスタンスをロックしなければ、changeValue()をロックできない。
+
+### 考察
+サンプルコードの下に
+
+    信頼できないコードは、synchronized宣言されたchangeValue()メソッドの呼出しに必要となるオブジェクトの固有ロックを取得した後、
+
+と書かれているので、サンプルコードが不明所なだけで、
+同一のインスタンスを奪われない限りは、changeValue()を不正にロックされることはない、
+ということかと思われる。
