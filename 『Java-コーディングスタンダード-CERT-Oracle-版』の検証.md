@@ -41,7 +41,8 @@ https://github.com/NishimotoSatoshi/JavaSandbox/blob/master/src/jp/co/opst/s0298
 ### 考察
 サンプルコードの下に
 
-    信頼できないコードは、synchronized宣言されたchangeValue()メソッドの呼出しに必要となるオブジェクトの固有ロックを取得した後、
+    信頼できないコードは、synchronized宣言されたchangeValue()メソッドの呼出しに
+    必要となるオブジェクトの固有ロックを取得した後、
 
 と書かれているので、サンプルコードが不明所なだけで、
 同一のインスタンスを奪われない限りは、changeValue()を不正にロックされることはない、
