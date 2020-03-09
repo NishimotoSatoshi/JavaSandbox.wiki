@@ -47,3 +47,16 @@ https://github.com/NishimotoSatoshi/JavaSandbox/blob/master/src/jp/co/opst/s0298
 と書かれているので、サンプルコードが不明慮なだけで、
 同一のインスタンスを奪われない限りは、changeValue()を不正にロックされることはない、
 ということかと思われる。
+
+## LCK10-J. ダブルチェックロック手法を誤用しない
+
+https://www.jpcert.or.jp/java-rules/lck10-j.html
+
+「フィールドをvolatile宣言」すると、ダブルチェックロック手法を使用していい、という旨が書かれているが、
+[double-checked lockingとSingletonパターン](https://www.ibm.com/developerworks/jp/java/library/j-dcl/index.html)
+では、以下のように書かれている。
+
+    要するに、double-checked lockingは (いかなる形式のものであっても)、
+    どのJVM実装でも動作するとは保証できないため、使用すべきではありません。
+    JSR-133では、メモリー・モデルに関する問題に対処していますが、
+    double-checked lockingはこの新規メモリー・モデルではサポートされません。
